@@ -170,7 +170,7 @@ function Work() {
       <h2 className="head mt-[var(--gap-section)]" data-reveal>
         More projects
       </h2>
-      <ul className="mt-10 grid gap-x-4 gap-y-12 md:grid-cols-3">
+      <ul className="mt-10 grid gap-x-4 gap-y-12 md:grid-cols-2">
         {MORE.map((p) => (
           <li key={p.slug} data-reveal>
             <a href={p.live ?? p.code} className="group block overflow-hidden rounded-[var(--radius)] bg-surface">
@@ -182,7 +182,7 @@ function Work() {
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
                 {p.live && (
                   <a href={p.live} className="link">
-                    Live demo
+                    {p.live.includes("/releases/") ? "Download" : "Live demo"}
                   </a>
                 )}
                 <a href={p.code} className="link">

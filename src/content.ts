@@ -68,6 +68,18 @@ export const FEATURED: Project[] = [
 
 export const MORE: Project[] = [
   {
+    slug: "retail-pos",
+    name: "Retail POS",
+    pitch: "A Windows point of sale for supermarkets: barcode and scale checkout, TVA receipts, stock with expiry dates, and the day's Z report.",
+    highlights: ["70 automated tests on Windows and Linux", "English, French and Arabic, right to left"],
+    stack: ["Python", "PySide6", "SQLite"],
+    image: "project-retail-pos",
+    alt: "Retail POS cash register: four products in the cart, 60.40 DH due including TVA, and the payment panel",
+    live: "https://github.com/IliasJf/retail-pos/releases/latest",
+    code: "https://github.com/IliasJf/retail-pos",
+    year: "2026",
+  },
+  {
     slug: "tabletap",
     name: "TableTap",
     pitch: "A café QR menu: guests order from the table on WhatsApp, owners edit the menu in three languages.",
@@ -117,7 +129,7 @@ export const EXPERIENCE = [
   { role: "IT technician", place: "Province de Benslimane", when: "2021", text: "Entered and integrated data, and solved day-to-day technical problems." },
 ];
 
-export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Node.js", "Cloudflare Workers & D1", "Git & GitHub", "Accessibility", "Automated testing", "PHP & MySQL"];
+export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Node.js", "Cloudflare Workers & D1", "Git & GitHub", "Accessibility", "Automated testing", "Python & Qt", "PHP & MySQL"];
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/ilias-jafaoui",
