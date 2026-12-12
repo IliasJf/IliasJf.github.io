@@ -1,13 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Motion } from "@/components/Motion";
 import { LINKS } from "@/content";
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
+// Schibsted Grotesk (SIL Open Font License, see fonts/OFL.txt), bundled so the build needs no network.
+const schibsted = localFont({
   variable: "--font-schibsted",
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
+  src: [
+    { path: "./fonts/schibsted-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/schibsted-grotesk-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/schibsted-grotesk-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   display: "swap",
 });
 
