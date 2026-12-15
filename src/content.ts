@@ -152,8 +152,8 @@ export const ARCHIVE = [
 export const EXPERIENCE = [
   { role: "Store Délégué", place: "BIM Maroc", when: "2026 – now", text: "Promoted from Store Associate after five months. I run daily operations, stock and the team with the store manager. What I see at the till goes straight into Retail POS." },
   { role: "Freelance web developer & digital ads", place: "Self-employed", when: "2022 – 2025", text: "Built and updated websites for individuals and small businesses, and ran the social media ad campaigns that sent people to them." },
-  { role: "Web app developer intern", place: "Lear Corporation", when: "2022", text: "Built a web app for managing urban cleanliness and improved its database queries and API integrations." },
   { role: "IT technician", place: "Province de Benslimane", when: "2021", text: "Entered and integrated data, and solved day-to-day technical problems." },
+  { role: "IT intern", place: "Lear Corporation", when: "2020 – 2021", text: "Supported users, installed and set up Windows workstations, and kept hardware and software running." },
 ];
 
 export const EDUCATION = [
