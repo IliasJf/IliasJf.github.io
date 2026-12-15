@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static export: plain images, sized and lazy */
 import { LoopVideo } from "@/components/LoopVideo";
-import { ARCHIVE, EXPERIENCE, FEATURED, LINKS, MORE, STACK, STATS, type Project } from "@/content";
+import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LANGUAGES, LINKS, MORE, STACK, STATS, type Project } from "@/content";
 
 const img = (name: string) => `/img/${name}.webp`;
 
@@ -282,6 +282,23 @@ function About() {
               </li>
             ))}
           </ol>
+
+          <h3 className="mt-14 font-extrabold uppercase" data-reveal>
+            Education
+          </h3>
+          <ol className="mt-4 border-t border-line">
+            {EDUCATION.map((e) => (
+              <li key={e.what} className="grid gap-2 border-b border-line py-5 sm:grid-cols-[10rem_1fr] sm:gap-8" data-reveal>
+                <p className="text-small font-semibold text-muted tabular-nums">{e.when}</p>
+                <p className="font-extrabold">
+                  {e.what} <span className="font-normal text-muted">· {e.where}</span>
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-muted" data-reveal>
+            <span className="font-extrabold text-ink">Languages</span> · {LANGUAGES.join(", ")}
+          </p>
 
           <h3 className="mt-14 font-extrabold uppercase" data-reveal>
             What I work with

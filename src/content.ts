@@ -156,6 +156,14 @@ export const EXPERIENCE = [
   { role: "IT technician", place: "Province de Benslimane", when: "2021", text: "Entered and integrated data, and solved day-to-day technical problems." },
 ];
 
+export const EDUCATION = [
+  { what: "Licence in Computer Systems Engineering", where: "SUPMTI, Rabat", when: "2021 – 2022" },
+  { what: "Specialised Technician Diploma in Software Development", where: "ISTA, Bouznika", when: "2020 – 2021" },
+  { what: "Baccalaureate in Experimental Sciences", where: "Charif Al Idrissi, Benslimane", when: "2017 – 2018" },
+];
+
+export const LANGUAGES = ["Arabic (native)", "English (B2)", "French (B1)"];
+
 export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Python", "PySide6 (Qt)", "FastAPI", "SQLite", "Node.js", "Cloudflare Workers & D1", "Windows installers", "Git & GitHub", "CI with GitHub Actions", "Automated testing", "Accessibility", "PHP & MySQL"];
 
 export const LINKS = {
