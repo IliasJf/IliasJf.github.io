@@ -173,13 +173,18 @@ function Work() {
       <ul className="mt-10 grid gap-x-4 gap-y-12 md:grid-cols-2">
         {MORE.map((p) => (
           <li key={p.slug} data-reveal>
-            <a href={p.live ?? p.code} className="group block overflow-hidden rounded-[var(--radius)] bg-surface">
+            <a href={p.video ?? p.live ?? p.code} className="group block overflow-hidden rounded-[var(--radius)] bg-surface">
               <img src={img(p.image)} alt={p.alt} width={1440} height={900} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]" />
             </a>
             <div>
               <h3 className="mt-4 text-[1.375rem] font-extrabold tracking-[-0.02em] uppercase">{p.name}</h3>
               <p className="mt-1 text-muted">{p.pitch}</p>
               <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+                {p.video && (
+                  <a href={p.video} className="link">
+                    Watch demo
+                  </a>
+                )}
                 {p.live && (
                   <a href={p.live} className="link">
                     {p.live.includes("/releases/") ? "Download" : "Live demo"}

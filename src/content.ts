@@ -11,6 +11,8 @@ export interface Project {
   image: string;
   alt: string;
   live?: string;
+  /** A short video of the project in use (a file in public/), if there is one. */
+  video?: string;
   code: string;
   year: string;
 }
@@ -70,12 +72,13 @@ export const MORE: Project[] = [
   {
     slug: "retail-pos",
     name: "Retail POS",
-    pitch: "A Windows point of sale for supermarkets: barcode and scale checkout, TVA receipts, stock with expiry dates, and the day's Z report.",
-    highlights: ["70 automated tests on Windows and Linux", "English, French and Arabic, right to left"],
+    pitch: "A Windows point of sale for supermarkets: barcode and scale checkout, TVA receipts, loyalty points, stock with expiry dates and the day's Z report. Ships as a one-click installer.",
+    highlights: ["Windows installer tested end to end before every release", "89 automated tests and 42 screen checks on Windows and Linux", "English, French and Arabic, right to left"],
     stack: ["Python", "PySide6", "SQLite"],
     image: "project-retail-pos",
-    alt: "Retail POS cash register: four products in the cart, 60.40 DH due including TVA, and the payment panel",
+    alt: "Retail POS cash register: four items including a weighed one, 20 DH paid with loyalty points, 38.22 DH due and 61.78 DH change. Play the demo video",
     live: "https://github.com/IliasJf/retail-pos/releases/latest",
+    video: "/retail-pos-demo.mp4",
     code: "https://github.com/IliasJf/retail-pos",
     year: "2026",
   },
