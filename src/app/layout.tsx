@@ -42,6 +42,7 @@ const person = {
   jobTitle: "Software developer",
   url: URL_,
   address: { "@type": "PostalAddress", addressLocality: "Ben Slimane", addressCountry: "MA" },
+  email: `mailto:${LINKS.email}`,
   sameAs: [LINKS.linkedin, LINKS.github],
   knowsAbout: ["Point-of-sale software", "Python", "PySide6", "React", "Next.js", "TypeScript", "Web accessibility"],
 };

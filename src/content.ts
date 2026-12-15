@@ -162,6 +162,7 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/ilias-jafaoui",
   github: "https://github.com/IliasJf",
   cv: "/Ilias-Jafaoui-CV.pdf",
+  email: "ijafaoui@gmail.com",
 };
 
 /** Hero numbers. Tests: Retail POS 135, TableTap 29, Mawid 20, ClientDesk 12. */

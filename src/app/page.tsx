@@ -312,8 +312,12 @@ function Contact() {
           <p className="mt-6 max-w-[42ch] text-lead text-[#c9c9cf]">Open to developer roles, from retail and point-of-sale software to web front-end, remote or in Morocco, and to freelance projects. I usually reply within a day.</p>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
-          <a href={LINKS.linkedin} className="btn btn--light !min-h-14 w-full !text-lead sm:w-auto">
-            Message me on LinkedIn <Arrow />
+          <a href={`mailto:${LINKS.email}`} className="btn btn--light !min-h-14 w-full !text-lead sm:w-auto">
+            Email me <Arrow />
+          </a>
+          <p className="text-small text-[#c9c9cf] lg:text-end">{LINKS.email}</p>
+          <a href={LINKS.linkedin} className="btn btn--plain !min-h-14 w-full !border-white/40 !text-white hover:!border-white sm:w-auto">
+            Message me on LinkedIn
           </a>
           <a href={LINKS.cv} className="btn btn--plain !min-h-14 w-full !border-white/40 !text-white hover:!border-white sm:w-auto">
             Download my CV (PDF)
