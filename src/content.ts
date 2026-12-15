@@ -5,44 +5,61 @@ export interface Project {
   name: string;
   /** What it is, in one line, written for someone who has never seen it. */
   pitch: string;
-  /** The hard parts: what this project proves. */
+  /** Case study, featured projects only: the problem it solves, in the user's words. */
+  problem?: string;
+  /** What I built: the hard parts this project proves. */
   highlights: string[];
+  /** Case study, featured projects only: where it stands now, with numbers you can check. */
+  result?: string;
   stack: string[];
   image: string;
   alt: string;
   live?: string;
-  /** A short video of the project in use (a file in public/), if there is one. */
+  /** Label for the live link when it is not a web demo (a download, say). */
+  liveLabel?: string;
+  /** A full demo video (a file in public/), if there is one. */
   video?: string;
+  /** A short silent loop shown in place of the picture once it scrolls into view. */
+  loop?: string;
   code: string;
   year: string;
 }
 
 export const FEATURED: Project[] = [
   {
-    slug: "skystore",
-    name: "SkyStore",
-    pitch: "A sportswear store that reads the real weather outside and picks your outfit for it.",
+    slug: "retail-pos",
+    name: "Retail POS",
+    pitch: "A point of sale for supermarkets, built from what I see at the till every day.",
+    problem:
+      "At my store a scanned product said only “not available for sale”: no reason, no fix, a queue waiting. Tills need speed, clear answers and TVA-correct receipts, in French and Arabic.",
     highlights: [
-      "Live weather from Open-Meteo, turned into outfit picks from the catalogue",
-      "Shop filters kept in the URL, hover swaps, quick add by size and a bag drawer",
-      "A static Next.js 16 export, with a build fix so links prefetch on GitHub Pages",
+      "Barcode and weighing-scale checkout, a two-step payment with loyalty points, and a customer display on a second screen",
+      "The till says why a product can’t be sold, and a supervisor fixes it on the spot; lock, no-sale drawer and delivery notes with approvals",
+      "Money stored as whole centimes, TVA by rate on receipts and the day’s Z report; several tills can share one server",
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind"],
-    image: "project-skystore",
-    alt: "SkyStore home page: the headline Dressed for any sky over runners at dawn, noon and dusk",
-    live: "https://iliasjf.github.io/SkyStore/",
-    code: "https://github.com/IliasJf/SkyStore",
+    result:
+      "Version 3.7 ships as a Windows installer that is installed and tested on every release. 135 automated tests and 134 screen checks run on Windows and Linux.",
+    stack: ["Python", "PySide6", "SQLite", "FastAPI"],
+    image: "project-retail-pos",
+    alt: "Retail POS payment step: four items including a weighed one, 20 DH paid with loyalty points, Cash selected, 38.22 DH due and 61.78 DH change",
+    live: "https://github.com/IliasJf/retail-pos/releases/latest",
+    liveLabel: "Download for Windows",
+    video: "/retail-pos-demo.mp4",
+    loop: "/retail-pos-loop.mp4",
+    code: "https://github.com/IliasJf/retail-pos",
     year: "2026",
   },
   {
     slug: "mawid",
     name: "Mawid",
     pitch: "Online booking for barbershops: customers book on their phone, the owner runs the day from one sheet.",
+    problem: "Barbershops take bookings by phone and WhatsApp, so two customers end up with the same time and the owner keeps the day in his head.",
     highlights: [
-      "A booking engine that refuses double bookings, covered by 20 automated tests",
+      "A booking engine that refuses double bookings",
       "Live on a Cloudflare Worker with a database and a PIN-protected owner area",
       "English, French and Arabic, right to left, with one-tap WhatsApp reminders",
     ],
+    result: "A live demo you can book in today, with the booking rules covered by 20 automated tests.",
     stack: ["React", "TypeScript", "Cloudflare"],
     image: "project-mawid",
     alt: "Mawid booking confirmation: an appointment card stamped Booked, with its booking code",
@@ -51,14 +68,34 @@ export const FEATURED: Project[] = [
     year: "2026",
   },
   {
+    slug: "skystore",
+    name: "SkyStore",
+    pitch: "A sportswear store that reads the real weather outside and picks your outfit for it.",
+    problem: "Online stores show the same products whatever the weather, so shoppers have to work out for themselves what to wear today.",
+    highlights: [
+      "Live weather from Open-Meteo, turned into outfit picks from the catalogue",
+      "Shop filters kept in the URL, hover swaps, quick add by size and a bag drawer",
+      "A static Next.js 16 export, with a build fix so links prefetch on GitHub Pages",
+    ],
+    result: "Live on GitHub Pages: open it and the store dresses you for the sky outside.",
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    image: "project-skystore",
+    alt: "SkyStore home page: the headline Dressed for any sky over runners at dawn, noon and dusk",
+    live: "https://iliasjf.github.io/SkyStore/",
+    code: "https://github.com/IliasJf/SkyStore",
+    year: "2026",
+  },
+  {
     slug: "clientdesk",
     name: "ClientDesk",
     pitch: "A workspace for freelancers where clients, projects and invoices always add up.",
+    problem: "Freelancers track invoices in spreadsheets, where tax, discounts and partial payments quietly stop adding up.",
     highlights: [
       "Invoices with tax, discounts and partial payments; overdue ones stand out",
       "PDF export, and amounts in US dollars, euros and dirhams",
-      "Dark mode, and 12 automated tests on the money logic",
+      "Dark mode",
     ],
+    result: "Live with a Cloudflare D1 database, and the money logic covered by 12 automated tests.",
     stack: ["React", "TypeScript", "Cloudflare D1"],
     image: "project-clientdesk",
     alt: "ClientDesk overview: money outstanding and received, projects in progress and invoices to follow up",
@@ -69,19 +106,6 @@ export const FEATURED: Project[] = [
 ];
 
 export const MORE: Project[] = [
-  {
-    slug: "retail-pos",
-    name: "Retail POS",
-    pitch: "A Windows point of sale for supermarkets: a numbered-tile till menu, barcode and scale checkout, TVA receipts, loyalty points, delivery notes, stock with expiry dates and the day's Z report. Ships as a one-click installer.",
-    highlights: ["Windows installer tested end to end before every release", "126 automated tests and 118 screen checks on Windows and Linux", "English, French and Arabic, right to left"],
-    stack: ["Python", "PySide6", "SQLite"],
-    image: "project-retail-pos",
-    alt: "Retail POS payment step: four items including a weighed one, 20 DH paid with loyalty points, Cash selected, 38.22 DH due and 61.78 DH change. Play the demo video",
-    live: "https://github.com/IliasJf/retail-pos/releases/latest",
-    video: "/retail-pos-demo.mp4",
-    code: "https://github.com/IliasJf/retail-pos",
-    year: "2026",
-  },
   {
     slug: "tabletap",
     name: "TableTap",
@@ -126,15 +150,23 @@ export const ARCHIVE = [
 ];
 
 export const EXPERIENCE = [
-  { role: "Store Délégué", place: "BIM Maroc", when: "2026 – now", text: "Promoted from Store Associate after five months. I run daily operations, stock and the team with the store manager: every day I see what makes a customer buy or walk out." },
+  { role: "Store Délégué", place: "BIM Maroc", when: "2026 – now", text: "Promoted from Store Associate after five months. I run daily operations, stock and the team with the store manager. What I see at the till goes straight into Retail POS." },
   { role: "Freelance web developer & digital ads", place: "Self-employed", when: "2022 – 2025", text: "Built and updated websites for individuals and small businesses, and ran the social media ad campaigns that sent people to them." },
   { role: "Web app developer intern", place: "Lear Corporation", when: "2022", text: "Built a web app for managing urban cleanliness and improved its database queries and API integrations." },
   { role: "IT technician", place: "Province de Benslimane", when: "2021", text: "Entered and integrated data, and solved day-to-day technical problems." },
 ];
 
-export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Node.js", "Cloudflare Workers & D1", "Git & GitHub", "Accessibility", "Automated testing", "Python & Qt", "PHP & MySQL"];
+export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Python", "PySide6 (Qt)", "FastAPI", "SQLite", "Node.js", "Cloudflare Workers & D1", "Windows installers", "Git & GitHub", "CI with GitHub Actions", "Automated testing", "Accessibility", "PHP & MySQL"];
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/ilias-jafaoui",
   github: "https://github.com/IliasJf",
+  cv: "/Ilias-Jafaoui-CV.pdf",
 };
+
+/** Hero numbers. Tests: Retail POS 135, TableTap 29, Mawid 20, ClientDesk 12. */
+export const STATS: [string, string][] = [
+  ["7", "shipped projects"],
+  ["196", "automated tests"],
+  ["3", "languages, incl. Arabic"],
+];

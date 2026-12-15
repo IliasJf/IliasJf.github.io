@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static export: plain images, sized and lazy */
-import { ARCHIVE, EXPERIENCE, FEATURED, LINKS, MORE, STACK, type Project } from "@/content";
+import { LoopVideo } from "@/components/LoopVideo";
+import { ARCHIVE, EXPERIENCE, FEATURED, LINKS, MORE, STACK, STATS, type Project } from "@/content";
 
 const img = (name: string) => `/img/${name}.webp`;
 
@@ -33,7 +34,7 @@ function Header() {
               </a>
             ))}
           </nav>
-          <a href={LINKS.linkedin} className="btn ms-auto !min-h-10 !px-5 sm:ms-0">
+          <a href="#contact" className="btn ms-auto !min-h-10 !px-5 sm:ms-0">
             Hire me
           </a>
         </div>
@@ -62,28 +63,24 @@ function Hero() {
       <div data-reveal>
         <p className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-1.5 text-small font-semibold">
           <span className="h-2 w-2 animate-[pulse-dot_2s_ease-in-out_infinite] rounded-full bg-[#16a34a]" aria-hidden="true" />
-          Open to remote work · Morocco
+          Open to work · remote or in Morocco
         </p>
         <h1 id="name" className="display mt-6 text-display">
           Ilias
           <br />
           Jafaoui
         </h1>
-        <p className="mt-6 max-w-[34ch] text-lead font-semibold">Front-end developer. I build stores, booking apps and dashboards in React, Next.js and TypeScript that feel fast on every phone.</p>
+        <p className="mt-6 max-w-[36ch] text-lead font-semibold">Developer for retail and the web. I build point-of-sale software, online shops and booking apps. I also work in a supermarket every day, so I know what the people at the till need.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#work" className="btn">
             See my work
           </a>
-          <a href={LINKS.linkedin} className="btn btn--plain">
-            Message me on LinkedIn
+          <a href={LINKS.cv} className="btn btn--plain">
+            Download my CV
           </a>
         </div>
         <dl className="mt-12 grid max-w-xl grid-cols-3 gap-4">
-          {[
-            ["6", "live projects"],
-            ["61", "automated tests"],
-            ["3", "languages, incl. Arabic"],
-          ].map(([n, label]) => (
+          {STATS.map(([n, label]) => (
             <div key={label}>
               <dt className="sr-only">{label}</dt>
               <dd>
@@ -109,11 +106,28 @@ function Hero() {
 
 function Featured({ p, i }: { p: Project; i: number }) {
   const flip = i % 2 === 1;
+  const story: [string, string | undefined][] = [
+    ["The problem", p.problem],
+    ["The result", p.result],
+  ];
   return (
     <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" aria-labelledby={`p-${p.slug}`}>
-      <a href={p.live ?? p.code} className={`group block overflow-hidden rounded-[var(--radius)] bg-surface ${flip ? "lg:order-2" : ""}`} data-reveal>
-        <img src={img(p.image)} alt={p.alt} width={1440} height={900} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
-      </a>
+      <div className={flip ? "lg:order-2" : ""} data-reveal>
+        {p.loop ? (
+          <div className="overflow-hidden rounded-[var(--radius)] bg-surface">
+            <LoopVideo src={p.loop} poster={img(p.image)} label={`${p.name} in use: ${p.alt}`} />
+          </div>
+        ) : (
+          <a href={p.live ?? p.code} className="group block overflow-hidden rounded-[var(--radius)] bg-surface">
+            <img src={img(p.image)} alt={p.alt} width={1440} height={900} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]" />
+          </a>
+        )}
+        {p.video && (
+          <a href={p.video} className="link mt-3 inline-block text-small font-semibold">
+            Watch the full demo (51 s)
+          </a>
+        )}
+      </div>
       <div data-reveal>
         <p className="text-small font-semibold text-muted">
           {String(i + 1).padStart(2, "0")} · {p.year}
@@ -122,7 +136,14 @@ function Featured({ p, i }: { p: Project; i: number }) {
           {p.name}
         </h3>
         <p className="mt-4 max-w-[44ch] text-lead">{p.pitch}</p>
-        <ul className="mt-6 grid gap-2.5">
+        {p.problem && (
+          <>
+            <h4 className="mt-6 text-small font-extrabold tracking-[0.04em] uppercase">{story[0][0]}</h4>
+            <p className="mt-1 max-w-[56ch] text-muted">{p.problem}</p>
+          </>
+        )}
+        <h4 className="mt-6 text-small font-extrabold tracking-[0.04em] uppercase">What I built</h4>
+        <ul className="mt-2 grid gap-2.5">
           {p.highlights.map((h) => (
             <li key={h} className="flex gap-3">
               <span aria-hidden="true" className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
@@ -130,6 +151,12 @@ function Featured({ p, i }: { p: Project; i: number }) {
             </li>
           ))}
         </ul>
+        {p.result && (
+          <>
+            <h4 className="mt-6 text-small font-extrabold tracking-[0.04em] uppercase">{story[1][0]}</h4>
+            <p className="mt-1 max-w-[56ch] text-muted">{p.result}</p>
+          </>
+        )}
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
           {p.stack.map((s) => (
             <li key={s} className="chip">
@@ -140,7 +167,7 @@ function Featured({ p, i }: { p: Project; i: number }) {
         <div className="mt-8 flex flex-wrap gap-3">
           {p.live && (
             <a href={p.live} className="btn">
-              Open live demo <Arrow />
+              {p.liveLabel ?? "Open live demo"} <Arrow />
             </a>
           )}
           <a href={p.code} className="btn btn--plain">
@@ -159,7 +186,7 @@ function Work() {
         <h2 id="work-title" className="head">
           Selected work
         </h2>
-        <p className="max-w-[36ch] text-muted">Real apps you can open and use, each with its code and README on GitHub.</p>
+        <p className="max-w-[40ch] text-muted">Real software you can open, download and use: the problem, what I built, and where it stands, each with its code on GitHub.</p>
       </div>
       <div className="mt-14 grid gap-[var(--gap-section)]">
         {FEATURED.map((p, i) => (
@@ -187,7 +214,7 @@ function Work() {
                 )}
                 {p.live && (
                   <a href={p.live} className="link">
-                    {p.live.includes("/releases/") ? "Download" : "Live demo"}
+                    {p.liveLabel ?? "Live demo"}
                   </a>
                 )}
                 <a href={p.code} className="link">
@@ -232,7 +259,7 @@ function About() {
               About me
             </h2>
             <p className="mt-6 max-w-[56ch] text-lead">
-              I&rsquo;m a front-end developer in Ben Slimane, Morocco. By day I&rsquo;m a Store Délégué at BIM, so I watch every day what makes a customer buy or walk out, and I bring that to every interface I build: answer people&rsquo;s questions before they have to ask.
+              I&rsquo;m a developer in Ben Slimane, Morocco. By day I&rsquo;m a Store Délégué at BIM, so I see every day what makes a customer buy or walk out, and what slows a cashier down. Retail POS grew out of that. I bring the same rule to every interface I build: answer people&rsquo;s questions before they have to ask.
             </p>
             <p className="mt-4 max-w-[56ch] text-muted">
               I care about the parts users never see but always feel: interfaces that are fast on a cheap phone, work with a keyboard and a screen reader, speak Arabic right to left, and logic covered by tests so it doesn&rsquo;t break.
@@ -282,11 +309,14 @@ function Contact() {
             <br />
             something
           </h2>
-          <p className="mt-6 max-w-[40ch] text-lead text-[#c9c9cf]">Open to remote front-end roles and freelance projects, in any time zone. I usually reply within a day.</p>
+          <p className="mt-6 max-w-[42ch] text-lead text-[#c9c9cf]">Open to developer roles, from retail and point-of-sale software to web front-end, remote or in Morocco, and to freelance projects. I usually reply within a day.</p>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
           <a href={LINKS.linkedin} className="btn btn--light !min-h-14 w-full !text-lead sm:w-auto">
             Message me on LinkedIn <Arrow />
+          </a>
+          <a href={LINKS.cv} className="btn btn--plain !min-h-14 w-full !border-white/40 !text-white hover:!border-white sm:w-auto">
+            Download my CV (PDF)
           </a>
           <a href={LINKS.github} className="btn btn--plain !min-h-14 w-full !border-white/40 !text-white hover:!border-white sm:w-auto">
             See my GitHub

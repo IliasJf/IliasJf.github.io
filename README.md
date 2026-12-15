@@ -2,7 +2,7 @@
 
 My portfolio: **[iliasjf.github.io](https://iliasjf.github.io/)**
 
-I'm Ilias Jafaoui, a front-end developer in Morocco, open to remote work. I build stores, booking apps and dashboards in React, Next.js and TypeScript. The site shows my selected work with live demos, more projects, my experience, and how to reach me.
+I'm Ilias Jafaoui, a developer for retail and the web in Morocco, open to remote work. I build point-of-sale software in Python, and online shops and booking apps in React, Next.js and TypeScript. The site shows my selected work as short case studies (the problem, what I built, the result) with live demos and a video, more projects, my experience, my CV and how to reach me.
 
 **Stack:** Next.js 16, TypeScript and Tailwind CSS 4, exported as a static site and served by GitHub Pages. All the text about projects and experience lives in `src/content.ts`.
 
