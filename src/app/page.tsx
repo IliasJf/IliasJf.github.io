@@ -70,7 +70,7 @@ function Hero() {
           <br />
           Jafaoui
         </h1>
-        <p className="mt-6 max-w-[36ch] text-lead font-semibold">Developer for retail and the web. I build point-of-sale software, online shops and booking apps. I also work in a supermarket every day, so I know what the people at the till need.</p>
+        <p className="mt-6 max-w-[36ch] text-lead font-semibold">Developer for retail and the web. I build point-of-sale software, SAP Fiori apps, online shops and booking apps. I also work in a supermarket every day, so I know what the people at the till need.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#work" className="btn">
             See my work
@@ -124,7 +124,7 @@ function Featured({ p, i }: { p: Project; i: number }) {
         )}
         {p.video && (
           <a href={p.video} className="link mt-3 inline-block text-small font-semibold">
-            Watch the full demo (51 s)
+            Watch the full demo{p.videoLength ? ` (${p.videoLength})` : ""}
           </a>
         )}
       </div>
@@ -326,7 +326,7 @@ function Contact() {
             <br />
             something
           </h2>
-          <p className="mt-6 max-w-[42ch] text-lead text-[#c9c9cf]">Open to developer roles, from retail and point-of-sale software to web front-end, remote or in Morocco, and to freelance projects. I usually reply within a day.</p>
+          <p className="mt-6 max-w-[42ch] text-lead text-[#c9c9cf]">Open to developer roles, from retail and point-of-sale software and SAP development to web front-end, remote or in Morocco, and to freelance projects. I usually reply within a day.</p>
         </div>
         <div className="flex flex-col gap-3 lg:items-end">
           <a href={`mailto:${LINKS.email}`} className="btn btn--light !min-h-14 w-full !text-lead sm:w-auto">

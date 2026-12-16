@@ -19,6 +19,8 @@ export interface Project {
   liveLabel?: string;
   /** A full demo video (a file in public/), if there is one. */
   video?: string;
+  /** Its length, for the link: "51 s". */
+  videoLength?: string;
   /** A short silent loop shown in place of the picture once it scrolls into view. */
   loop?: string;
   code: string;
@@ -45,8 +47,31 @@ export const FEATURED: Project[] = [
     live: "https://github.com/IliasJf/retail-pos/releases/latest",
     liveLabel: "Download for Windows",
     video: "/retail-pos-demo.mp4",
+    videoLength: "51 s",
     loop: "/retail-pos-loop.mp4",
     code: "https://github.com/IliasJf/retail-pos",
+    year: "2026",
+  },
+  {
+    slug: "replenish",
+    name: "Replenish",
+    pitch: "Purchase requisitions and approvals for store chains, built the SAP way: a CAP back end and a Fiori app.",
+    problem:
+      "Stores order by phone and spreadsheet: nobody sees what is waiting, approvals stall when someone is away, the same products get ordered twice and the budget is checked at month end.",
+    highlights: [
+      "One click orders everything below its reorder point; the approver with the right spending limit gets it, and can forward it with a note",
+      "Each decision shows the store’s monthly budget, a duplicate warning and the full history; approval creates one purchase order per supplier",
+      "Two OData V4 services with role-based restrictions in SAP CAP, a SAPUI5 app in the Horizon theme, and an MTA ready for SAP BTP with HANA and XSUAA",
+    ],
+    result:
+      "Features chosen from what procurement teams ask of requisition tools. 26 tests through the real OData services and 4 browser tests run on every push.",
+    stack: ["SAP CAP", "SAPUI5 / Fiori", "OData V4", "Node.js"],
+    image: "project-replenish",
+    alt: "Replenish approvals inbox: requisitions assigned to the approver, how long they have waited, who they are with and their totals",
+    video: "/replenish-demo.mp4",
+    videoLength: "36 s",
+    loop: "/replenish-loop.mp4",
+    code: "https://github.com/IliasJf/replenish",
     year: "2026",
   },
   {
@@ -164,7 +189,7 @@ export const EDUCATION = [
 
 export const LANGUAGES = ["Arabic (native)", "English (B2)", "French (B1)"];
 
-export const STACK = ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Python", "PySide6 (Qt)", "FastAPI", "SQLite", "Node.js", "Cloudflare Workers & D1", "Windows installers", "Git & GitHub", "CI with GitHub Actions", "Automated testing", "Accessibility", "PHP & MySQL"];
+export const STACK = ["SAP CAP", "SAPUI5 / Fiori", "OData V4", "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Python", "PySide6 (Qt)", "FastAPI", "SQLite", "Node.js", "Cloudflare Workers & D1", "Windows installers", "Git & GitHub", "CI with GitHub Actions", "Automated testing", "Accessibility", "PHP & MySQL"];
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/ilias-jafaoui",
@@ -173,9 +198,9 @@ export const LINKS = {
   email: "ijafaoui@gmail.com",
 };
 
-/** Hero numbers. Tests: Retail POS 135, TableTap 29, Mawid 20, ClientDesk 12. */
+/** Hero numbers. Tests: Retail POS 135, Replenish 30, TableTap 29, Mawid 20, ClientDesk 12. */
 export const STATS: [string, string][] = [
-  ["7", "shipped projects"],
-  ["196", "automated tests"],
+  ["8", "shipped projects"],
+  ["226", "automated tests"],
   ["3", "languages, incl. Arabic"],
 ];
