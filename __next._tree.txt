@@ -3,7 +3,7 @@
 :HL["/_next/static/media/schibsted_grotesk_latin_600_normal-s.p.19urzw2k51zk4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/schibsted_grotesk_latin_800_normal-s.p.0737ysplm1mrh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/img/project-retail-pos.webp","image",{"fetchPriority":"high"}]
+:HL["/img/project-replenish.webp","image"]
 :HL["/img/project-mawid.webp","image"]
-:HL["/img/project-skystore.webp","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"zC_obe4laKhIGhxZde0k1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"PNpZ3LYhtjOqCFf14V_Cd","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
